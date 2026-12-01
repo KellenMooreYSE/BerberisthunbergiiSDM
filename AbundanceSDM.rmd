@@ -87,13 +87,12 @@ plot(JB_Biomod_Eval_Data.A)
 
 ``` {r, BioMod2 Abundance Cross Validation, echo=FALSE}
 
-set.seed(392)
 JB_Abun_Biomod_CrossValidation.b <- bm_CrossValidation(bm.format = JB_Biomod_Eval_Data.A,
                                                        strategy = 'kfold',
                                                        k = 4,
                                                        nb.rep = 1,
                                                        do.full.models = TRUE,
-                                                       seed.val = 629)      # include _allData_allRun column)
+                                                       seed.val = 629)
 
 print(JB_Abun_Biomod_CrossValidation.b)
 summary(JB_Biomod_Eval_Data.A, calib.lines = JB_Abun_Biomod_CrossValidation.b)
