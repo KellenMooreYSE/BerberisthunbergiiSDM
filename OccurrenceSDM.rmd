@@ -74,7 +74,7 @@ rm(JB_Points.Reprojected, JB_Points.sf, avg_row1, avg_row2, JB_Entry_Data)
 
 ``` {r, Occurrence BioMod Data Formatting, echo=FALSE}
 
-JB_Biomod_Eval_Data.O <- BIOMOD_FormatingData(resp.name = "Berberis thunbergii biomod",
+JB_Biomod_Eval_Data.O <- BIOMOD_FormatingData(resp.name = "Berberis thunbergii",
                                               resp.var = JB_Biomod_Data.Sorted$Occurrence,
                                               resp.xy = JB_Coordinates,
                                               expl.var = JB.expl_raster,
@@ -97,7 +97,7 @@ JB_Occ_Biomod_CrossValidation.b <- bm_CrossValidation(bm.format = JB_Biomod_Eval
                                                        strategy = 'block',
                                                        k = 4,
                                                        nb.rep = 1,
-                                                       do.full.models = TRUE)      # include _allData_allRun column)
+                                                       do.full.models = TRUE)
 
 print(JB_Occ_Biomod_CrossValidation.b)
 
@@ -206,7 +206,7 @@ View(Occurrence_BioMod_VarImportance)
 
 ```
 
-```{r, Abundance Plots, echo=FALSE}
+```{r, Model Visualizations, echo=FALSE}
 
 #Group By is ordered by x-axis, legend, plot subset
 
