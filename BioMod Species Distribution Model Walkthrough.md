@@ -602,6 +602,8 @@ And as always, you can look at specfic built models
 Occurrence_Model_Metrics2 <- get_built_models(JB_Occurrence_Biomod_Model, full.name = 'Berberis.thunbergii_allData_allRun_GLM', PA = NULL, run = NULL, algo = NULL)
 allRun_GLM <- bm_ModelAnalysis(bm.mod = JB_Occurrence_Biomod_Model,
                  models.chosen = Occurrence_Model_Metrics2)
+                 
+allRUN_GLM
 ```
 ![All-Run GLM Analyses Plots](Visualizations/allRun_GLM_Analyses_Plots)
 
