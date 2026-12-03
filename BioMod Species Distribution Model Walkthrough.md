@@ -327,6 +327,5 @@ Similarly to the built model functions, we can organize and subset the box plots
 bm_PlotEvalBoxplot(bm.out = JB_Occurrence_Biomod_Model,
                    dataset = 'calibration',
                    group.by = c('algo', 'algo'))
-
-![Calibration Data Evaluations (algo/algo)](Occurrence Calibration Data Evaluations (algoalgo).png)
 ```
+![Calibration Data Evaluations (algo/algo)](Visualizations/Occurrence Calibration Data Evaluations (algoalgo).png)
