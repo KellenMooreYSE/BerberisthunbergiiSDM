@@ -329,3 +329,17 @@ bm_PlotEvalBoxplot(bm.out = JB_Occurrence_Biomod_Model,
                    group.by = c('algo', 'algo'))
 ```
 ![Calibration Data Evaluations (algo/algo)](Visualizations/Occurrence_Calibration_Data_Evaluations_algoalgo.png)
+
+```
+bm_PlotEvalBoxplot(bm.out = JB_Occurrence_Biomod_Model,
+                   dataset = 'validation',
+                   group.by = c('algo', 'algo'))
+```
+![Validation Data Evaluations (algo/algo)](Visualizations/Occurrence_Validation_Data_Evaluations_algoalgo.png)
+
+```
+bm_PlotEvalBoxplot(bm.out = JB_Occurrence_Biomod_Model,
+                   dataset = 'calibration',
+                   group.by = c('algo', 'algo'))
+```
+![Aalidation Data Evaluations (run/algo)](Visualizations/Occurrence_Validation_Data_Evaluations_runalgo.png)
