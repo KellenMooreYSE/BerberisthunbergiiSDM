@@ -1,6 +1,4 @@
 # BioMod Species Distribution Model Walk Through (K. Moore)
-<<<<<<< HEAD
-=======
 
 This file is the walk through for how we created the species distribution model(s) for our research, titled "Proposed Species Distribution Modeling of Japanese Barberry for Connecticut's Forests."
 
@@ -648,5 +646,5 @@ bm_PlotEvalBoxplot(bm.out = JB_Occurrence_Biomod_Model,
                    dataset = 'calibration',
                    group.by = c('algo', 'algo'))
 
-![Calibration Data Evaluations (algo/algo)]("C:/Users/km2695/YSE Dropbox/Kellen Moore/Kellen Thesis/Data & Code/RStudio/Repository/BerberisthunbergiiSDM/Visualizations/Rplot.png")
+![Calibration Data Evaluations (algo/algo)](Occurrence Calibration Data Evaluations (algoalgo).png)
 ```
