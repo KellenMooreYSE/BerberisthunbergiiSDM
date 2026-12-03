@@ -605,6 +605,6 @@ allRun_GLM <- bm_ModelAnalysis(bm.mod = JB_Occurrence_Biomod_Model,
                  
 allRUN_GLM
 ```
-![All-Run GLM Analyses Plots](Visualizations/allRun_GLM_Analyses_Plots)
+![All-Run GLM Analyses Plots](Visualizations/allRun_GLM_Plots)
 
 ## Spatial Projections
