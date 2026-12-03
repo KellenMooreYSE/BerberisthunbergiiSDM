@@ -608,3 +608,36 @@ allRUN_GLM
 ![All-Run GLM Analyses Plots](Visualizations/allRun_GLM_Plots.png)
 
 ## Spatial Projections
+
+Finally, "biomod2" has two methods of spatially projecting its predictions. It will predict over the extent shared by all of the explantory rasters.
+
+First is running [BIOMOD_Projection()](https://biomodhub.github.io/biomod2/reference/BIOMOD_Projection.html) and simply plotting it. This will output a unique projection of all twenty five models. As always, specifying the built models in "models.chosen" will result in plotting whichever models you specify.
+
+```
+JB_Occurrence_Projection <- BIOMOD_Projection(bm.mod    = JB_Occurrence_Biomod_Model,     
+                                             proj.name = "Occ_BioMod_Projections",          
+                                             new.env   = JB.expl_raster,               
+                                             models.chosen = 'all',                    
+                                             metric.binary = NULL,                      
+                                             metric.filter = NULL,
+                                             build.clamping.mask = TRUE)    
+
+plot(JB_Occurrence_Projection)
+```
+![Occurrence Prediction Rasters](Occurrence_Prediction_Raster.png)
+
+```
+JB_Occurrence_SpatProject <- get_built_models(JB_Occurrence_Biomod_Model, full.name = NULL, PA = NULL, run = NULL, algo = 'RF')
+
+JB_Occurrence_Projection2 <- BIOMOD_Projection(bm.mod    = JB_Occurrence_Biomod_Model,     
+                                             proj.name = "Occ_BioMod_Projections",          
+                                             new.env   = JB.expl_raster,               
+                                             models.chosen = JB_Occurrence_SpatProject,                    
+                                             metric.binary = NULL,                      
+                                             metric.filter = NULL,
+                                             build.clamping.mask = TRUE)    
+
+plot(JB_Occurrence_Projection2)
+```
+![Occurrence Prediction Rasters (RF)](Occurrence_Prediction_Raster_rf.png)
+
