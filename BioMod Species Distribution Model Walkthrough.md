@@ -664,7 +664,7 @@ JB_Ensemble_Projection.O <- BIOMOD_EnsembleForecasting(bm.em = JB_Ensemble_Model
 
 plot(JB_Ensemble_Projection.O)
 ```
-![Occurrence Ensemble Prediction Rasters](Visualizations/Occurrence_Ensemble Prediction_Raster.png)
+![Occurrence Prediction Rasters (RF)](Visualizations/Occurrence_Prediction_Raster_rf.png)
 
 To download the raster, use get_predictions() and writeRaster():
 
