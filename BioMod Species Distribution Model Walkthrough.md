@@ -319,6 +319,8 @@ View(Occurrence_BioMod_VarImportance)
 
 ## Model Visualizations
 
+### Evaluation Metrics
+
 There are several ways to view the outputs of the model in "biomod2." THe first way is to make a box plot of the evaluation metrics for the model.
 
 Similarly to the built model functions, we can organize and subset the box plots by the name of the built model (full.name), data type (PA), model type (algo), and run of data (run). You cna also look at both the calibration and the validation metrics.
@@ -342,4 +344,26 @@ bm_PlotEvalBoxplot(bm.out = JB_Occurrence_Biomod_Model,
                    dataset = 'calibration',
                    group.by = c('algo', 'algo'))
 ```
-![Aalidation Data Evaluations (run/algo)](Visualizations/Occurrence_Validation_Data_Evaluations_runalgo.png)
+![Validation Data Evaluations (run/algo)](Visualizations/Occurrence_Validation_Data_Evaluations_runalgo.png)
+
+### Variable Importance
+
+We can also make box plots of the variable importance. The code for the variable importance box plots can have two to three different ways to subset the data.
+
+```
+bm_PlotVarImpBoxplot(bm.out = JB_Occurrence_Biomod_Model,
+                     group.by = c('expl.var', 'algo'))
+```
+![Variable Importance (var/algo)](Visualizations/Occurrence_Variable_Importance_varalgo.png)
+
+```
+bm_PlotVarImpBoxplot(bm.out = JB_Occurrence_Biomod_Model,
+                     group.by = c('expl.var', 'algo', 'algo'))
+```
+![Variable Importance (var/algo/algo)](Visualizations/Occurrence_Variable_Importance_varalgoalgo.png)
+
+```
+bm_PlotVarImpBoxplot(bm.out = JB_Occurrence_Biomod_Model,
+                     group.by = c('expl.var', 'algo', 'run'))
+```
+![Variable Importance (var/algo/run)](Visualizations/Occurrence_Variable_Importance_varalgorun.png)
