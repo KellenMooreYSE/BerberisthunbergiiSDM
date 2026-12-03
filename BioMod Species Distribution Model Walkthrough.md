@@ -641,3 +641,35 @@ plot(JB_Occurrence_Projection2)
 ```
 ![Occurrence Prediction Rasters (RF)](Occurrence_Prediction_Raster_rf.png)
 
+THe second is running two sets of code to combine the predictions of each built model into a singular predictive raster. This creates an ensemble species distribution projection similar to what the United States Geological Survey acheived with their [INHABIT tool](https://gis.usgs.gov/inhabit/#section-map).
+
+First is [BIOMOD_EnsembleModeling()](https://biomodhub.github.io/biomod2/reference/BIOMOD_EnsembleModeling.html), which combines each of the built models into one model.
+```
+JB_Ensemble_Model.O <- BIOMOD_EnsembleModeling(bm.mod = JB_Occurrence_Biomod_Model,
+                                             models.chosen = 'all',
+                                             em.by = 'all',
+                                             metric.select = 'KAPPA',
+                                             metric.eval   = c('KAPPA',
+                                                               'ACCURACY',
+                                                               'BIAS'))
+```
+
+Next, run BIOMOD_EnsembleForecasting() to create the esemble forecast, or the spatial projection of the combined predictions.
+
+```
+JB_Ensemble_Projection.O <- BIOMOD_EnsembleForecasting(bm.em = JB_Ensemble_Model.O,
+                                                     proj.name = "Ensemble_Current",
+                                                     new.env = JB.expl_raster,
+                                                     models.chosen = 'all')
+
+plot(JB_Ensemble_Projection.O)
+```
+![Occurrence Ensemble Prediction Rasters](Occurrence_Ensemble Prediction_Raster.png)
+
+To download the raster, use get_predictions() and writeRaster():
+
+```
+JB_Final_Occurrence_Predictions <- get_predictions(JB_Ensemble_Projection.O)
+
+writeRaster(JB_Final_Occurrence_Predictions, "Berberis.thumbergii_Occurrence_Predictions.tif", overwrite=TRUE)
+```
