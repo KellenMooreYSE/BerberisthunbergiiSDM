@@ -318,3 +318,15 @@ View(Occurrence_BioMod_VarImportance)
 ```
 
 ## Model Visualizations
+
+There are several ways to view the outputs of the model in "biomod2." THe first way is to make a box plot of the evaluation metrics for the model.
+
+Similarly to the built model functions, we can organize and subset the box plots by the name of the built model (full.name), data type (PA), model type (algo), and run of data (run). You cna also look at both the calibration and the validation metrics.
+
+```
+bm_PlotEvalBoxplot(bm.out = JB_Occurrence_Biomod_Model,
+                   dataset = 'calibration',
+                   group.by = c('algo', 'algo'))
+
+![Calibration Data Evaluations (algo/algo)]("C:/Users/km2695/YSE Dropbox/Kellen Moore/Kellen Thesis/Data & Code/RStudio/Repository/BerberisthunbergiiSDM/Visualizations/Rplot.png")
+```

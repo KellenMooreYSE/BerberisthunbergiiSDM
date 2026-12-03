@@ -1,1 +1,20 @@
+# BioMod Species Distribution Model Walkthrough (K. Moore)
 
+This file is the walkthrough for how I created the species distribution model(s) for my research, titled "Proposed Species Distribution Modeling of Japanese Barberry for Connecticut's Forests."
+
+This research utilizes the "biomod2" package, created by Wilfried Thuiller, Damien Georges and Robin Engler in 2012. "Biomod2" allows us to recreate the ensemble species distribution model that the U.S. Geological Survey created (using Software Assisted Habitat Modeling) within RStudio. Through recent updates, ["biomod2" is now able to create models for binary, ordinal, and continous data](https://cran.r-project.org/web/packages/biomod2/index.html).
+
+## Packages
+
+The following packages are required to run this code:
+
+```
+JB_Biomod_Eval_Data.A <- BIOMOD_FormatingData(resp.name = "Berberis thunbergii",
+                                              resp.var = JB_Biomod_Data.Sorted$Abundance,
+                                              resp.xy = JB_Coordinates,
+                                              expl.var = JB.expl_raster,
+                                              eval.resp.var = JB_Biomod_Data.Sorted$Abundance,
+                                              eval.resp.xy = JB_Coordinates,
+                                              eval.expl.var = JB.expl_raster,
+                                              data.type = 'abundance')
+```
