@@ -624,7 +624,7 @@ JB_Occurrence_Projection <- BIOMOD_Projection(bm.mod    = JB_Occurrence_Biomod_M
 
 plot(JB_Occurrence_Projection)
 ```
-![Occurrence Prediction Rasters](Occurrence_Prediction_Raster.png)
+![Occurrence Prediction Rasters](Visualizations/Occurrence_Prediction_Raster.png)
 
 ```
 JB_Occurrence_SpatProject <- get_built_models(JB_Occurrence_Biomod_Model, full.name = NULL, PA = NULL, run = NULL, algo = 'RF')
@@ -639,7 +639,7 @@ JB_Occurrence_Projection2 <- BIOMOD_Projection(bm.mod    = JB_Occurrence_Biomod_
 
 plot(JB_Occurrence_Projection2)
 ```
-![Occurrence Prediction Rasters (RF)](Occurrence_Prediction_Raster_rf.png)
+![Occurrence Prediction Rasters (RF)](Visualizations/Occurrence_Prediction_Raster_rf.png)
 
 THe second is running two sets of code to combine the predictions of each built model into a singular predictive raster. This creates an ensemble species distribution projection similar to what the United States Geological Survey acheived with their [INHABIT tool](https://gis.usgs.gov/inhabit/#section-map).
 
@@ -664,7 +664,7 @@ JB_Ensemble_Projection.O <- BIOMOD_EnsembleForecasting(bm.em = JB_Ensemble_Model
 
 plot(JB_Ensemble_Projection.O)
 ```
-![Occurrence Ensemble Prediction Rasters](Occurrence_Ensemble Prediction_Raster.png)
+![Occurrence Ensemble Prediction Rasters](Visualizations/Occurrence_Ensemble Prediction_Raster.png)
 
 To download the raster, use get_predictions() and writeRaster():
 
