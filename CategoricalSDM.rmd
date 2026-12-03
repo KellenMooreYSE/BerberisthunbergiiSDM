@@ -302,7 +302,7 @@ JB_Response_Curves2$plot +
     labels = unname(short_lab[Categorical_RC_Model2])) +
   geom_line(linewidth = 1.0)
 
-# Model Metrics
+# Model Analyses
 Categorical_Model_Metrics1 <- get_built_models(JB_Categorical_Biomod_Model, full.name = NULL, PA = NULL, run = NULL, algo = NULL)
 ALLMODELS <- bm_ModelAnalysis(bm.mod = JB_Categorical_Biomod_Model,
                  models.chosen = Categorical_Model_Metrics1)
