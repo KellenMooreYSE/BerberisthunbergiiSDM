@@ -287,7 +287,7 @@ JB_Response_Curves$plot +
   geom_line(linewidth = 1.0)
 
 
-# Model Metrics
+# Model Analyses
 Occurrence_Model_Metrics1 <- get_built_models(JB_Occurrence_Biomod_Model, full.name = NULL, PA = NULL, run = NULL, algo = NULL)
 ALLMODELS <- bm_ModelAnalysis(bm.mod = JB_Occurrence_Biomod_Model,
                  models.chosen = Occurrence_Model_Metrics1)

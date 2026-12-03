@@ -285,7 +285,7 @@ JB_Response_Curves$plot +
     labels = unname(short_lab[Abundance_RC_Model])) + 
   geom_line(linewidth = 1.0)
 
-# Model Metrics
+# Model Analyses
 Abundance_Model_Metrics1 <- get_built_models(JB_Abundance_Biomod_Model, full.name = NULL, PA = NULL, run = NULL, algo = NULL)
 ALLMODELS <- bm_ModelAnalysis(bm.mod = JB_Abundance_Biomod_Model,
                  models.chosen = Abundance_Model_Metrics1)

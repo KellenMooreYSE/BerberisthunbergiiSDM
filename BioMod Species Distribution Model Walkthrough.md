@@ -524,3 +524,49 @@ JB_Response_Curves$plot +
   geom_line(linewidth = 1.0)
 ```
 ![Response Curves (allRun)](Visualizations/Response_Curves_allRun.png)
+
+### Model Analyses
+
+Finally, there are ways to see the analyses for each of the built models in "biomod2" that gives extended information about correlation, residuals, and distribtions of the data.
+
+Once again, you save each built model into a list and then use bm_ModelAnalysis() to put the full analyses together. More on that function is at [this webpage](https://biomodhub.github.io/biomod2/reference/bm_ModelAnalysis.html).
+
+We can plot every all the analyses by running the name of the object that the bm_ModelAnalysis() is saved to. The following code will run and visualize analyses for all twenty five built models.
+
+```
+Occurrence_Model_Metrics1 <- get_built_models(JB_Occurrence_Biomod_Model, full.name = NULL, PA = NULL, run = NULL, algo = NULL)
+ALLMODELS <- bm_ModelAnalysis(bm.mod = JB_Occurrence_Biomod_Model,
+                 models.chosen = Occurrence_Model_Metrics1)
+ALLMODELS
+```
+
+It's typically easier to see the analyses by specifying runs or the type of model. Additionally, each analysis can be selected by indexing the object. The pages with the index are as follows:
+
+1 = Residuals Table
+2 = R-Score Table
+3 = Residuals/Outliers Plot
+4 = Q-Q Plot
+5 = Histogram/Distribution of Residuals Plot
+6 = Tukey-Anscombe Plot/Fitted Values
+7 = R-Score Plot
+
+```
+Occurrence_Model_Metrics2 <- get_built_models(JB_Occurrence_Biomod_Model, full.name = NULL, PA = NULL, run = NULL, algo = 'GLM')
+GLM <- bm_ModelAnalysis(bm.mod = JB_Occurrence_Biomod_Model,
+                 models.chosen = Occurrence_Model_Metrics2)
+
+GLM     # All Metrics/Visualizations
+GLM[1]  # Residuals (Table)
+GLM[2]  # R-Score (Table)
+GLM[3]  # Residuals/Outliers (Plot)
+GLM[4]  # Q-Q Plot (Plot)
+GLM[5]  # Histogram/Distribution of Residuals (Plot)
+GLM[6]  # Tukey-Anscombe Plot/Fitted Values (Plot)
+GLM[7]  # R-Score (Plot)
+
+| full.name | PA | Run | Algo | Pred | Residuals |
+|:----------|:----|:----|:------|:-----:|:----------:|
+| Berberis.thunbergii_allData_RUN1_GLM | allData | RUN1 | GLM | 0.608 | 0.392
+| Berberis.thunbergii_allData_RUN4_GLM | allData | RUN4 | GLM | 0.766 | 0.234
+| Berberis.thunbergii_allData_allRun_GLM| allData | allRun | GLM | 0.773 | 0.227
+```
