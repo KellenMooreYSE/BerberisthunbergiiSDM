@@ -563,10 +563,18 @@ GLM[4]  # Q-Q Plot (Plot)
 GLM[5]  # Histogram/Distribution of Residuals (Plot)
 GLM[6]  # Tukey-Anscombe Plot/Fitted Values (Plot)
 GLM[7]  # R-Score (Plot)
+<<<<<<< HEAD
 ```
+=======
+>>>>>>> e42fd73596d9707ee05db81fc1a5027084186a2d
 
 | full.name | PA | Run | Algo | Pred | Residuals |
 |:----------|:----|:----|:------|:-----:|:----------:|
 | Berberis.thunbergii_allData_RUN1_GLM | allData | RUN1 | GLM | 0.608 | 0.392
 | Berberis.thunbergii_allData_RUN4_GLM | allData | RUN4 | GLM | 0.766 | 0.234
+<<<<<<< HEAD
 | Berberis.thunbergii_allData_allRun_GLM| allData | allRun | GLM | 0.773 | 0.227
+=======
+| Berberis.thunbergii_allData_allRun_GLM| allData | allRun | GLM | 0.773 | 0.227
+```
+>>>>>>> e42fd73596d9707ee05db81fc1a5027084186a2d
