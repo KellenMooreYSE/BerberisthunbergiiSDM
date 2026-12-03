@@ -321,7 +321,7 @@ View(Occurrence_BioMod_VarImportance)
 
 ### Evaluation Metrics
 
-There are several ways to view the outputs of the model in "biomod2." THe first way is to make a box plot of the evaluation metrics for the model.
+There are several ways to view the outputs of the model in "biomod2." THe first way is to make a box plot of the evaluation metrics for the model. More details about creating evaluation box plots in biomod 2 can be found [here](https://biomodhub.github.io/biomod2/reference/bm_PlotEvalBoxplot.html).
 
 Similarly to the built model functions, we can organize and subset the box plots by the name of the built model (full.name), data type (PA), model type (algo), and run of data (run). You cna also look at both the calibration and the validation metrics.
 
@@ -348,7 +348,7 @@ bm_PlotEvalBoxplot(bm.out = JB_Occurrence_Biomod_Model,
 
 ### Variable Importance
 
-We can also make box plots of the variable importance. The code for the variable importance box plots can have two to three different ways to subset the data.
+We can also make box plots of the variable importance. The code for the variable importance box plots can have two to three different ways to subset the data. More details about creating variable importance box plots in biomod 2 can be found [here](https://biomodhub.github.io/biomod2/reference/bm_PlotVarImpBoxplot.html).
 
 ```
 bm_PlotVarImpBoxplot(bm.out = JB_Occurrence_Biomod_Model,
@@ -367,3 +367,160 @@ bm_PlotVarImpBoxplot(bm.out = JB_Occurrence_Biomod_Model,
                      group.by = c('expl.var', 'algo', 'run'))
 ```
 ![Variable Importance (var/algo/run)](Visualizations/Occurrence_Variable_Importance_varalgorun.png)
+
+### Response Curves
+
+The next type of visualization in "biomod2" are the response curves. These also use the built models to be able to customize what you plots look like and how to convey their information.
+
+First, we put whichever models we want to visualize into a list and use that list to create the response curves using the bm_PlotResponseCurves() function. More information on that function and its options can be found [here](https://biomodhub.github.io/biomod2/reference/bm_PlotResponseCurves.html).
+
+```
+Occurrence_RC_Model <- get_built_models(JB_Occurrence_Biomod_Model, full.name = NULL, PA = NULL, run = NULL, algo = NULL)
+
+JB_Response_Curves <- bm_PlotResponseCurves(bm.out = JB_Occurrence_Biomod_Model,
+                      models.chosen = Occurrence_RC_Model,
+                      fixed.var = 'median')
+```
+
+I've also put together the following code so that each curve is labeled by the run and internal model named by the built models:
+
+```
+short_lab <- setNames(
+  sub("^(.*_).*?_", "", Occurrence_RC_Model),
+  Occurrence_RC_Model)
+```
+
+Finally, you can put together the response curve plots using ggplot functions. It will return a plot for each variable and its unique response curves. Since we did not specifcy any specific models, it will return all 25 lines per variable. In my code, I've bolded the lines created by the "all-run" models to show the general trend if oour model was trained on 100% of the data.
+
+```
+JB_Response_Curves$plot +
+  scale_color_manual(
+    values = c(
+      'Berberis.thunbergii_allData_RUN1_GLM'  = 'pink',
+      'Berberis.thunbergii_allData_RUN2_GLM'  = 'pink',
+      'Berberis.thunbergii_allData_RUN3_GLM'  = 'pink',
+      'Berberis.thunbergii_allData_RUN4_GLM'  = 'pink',
+      'Berberis.thunbergii_allData_RUN5_GLM' = 'pink',
+      'Berberis.thunbergii_allData_allRun_GLM'  = 'red',
+      'Berberis.thunbergii_allData_RUN1_RF'   = 'skyblue',
+      'Berberis.thunbergii_allData_RUN2_RF'   = 'skyblue',
+      'Berberis.thunbergii_allData_RUN3_RF'   = 'skyblue',
+      'Berberis.thunbergii_allData_RUN4_RF'   = 'skyblue',
+      'Berberis.thunbergii_allData_RUN5_RF' = 'skyblue',
+      'Berberis.thunbergii_allData_allRun_RF'   = 'blue',
+      'Berberis.thunbergii_allData_RUN1_GBM'  = 'lightgreen',
+      'Berberis.thunbergii_allData_RUN2_GBM'  = 'lightgreen',
+      'Berberis.thunbergii_allData_RUN3_GBM'  = 'lightgreen',
+      'Berberis.thunbergii_allData_RUN4_GBM'  = 'lightgreen',
+      'Berberis.thunbergii_allData_RUN5_GBM' = 'lightgreen',
+      'Berberis.thunbergii_allData_allRun_GBM'  = 'green4',
+      'Berberis.thunbergii_allData_RUN1_MARS' = 'peachpuff2',
+      'Berberis.thunbergii_allData_RUN2_MARS' = 'peachpuff2',
+      'Berberis.thunbergii_allData_RUN3_MARS' = 'peachpuff2',
+      'Berberis.thunbergii_allData_RUN4_MARS' = 'peachpuff2',
+      'Berberis.thunbergii_allData_RUN5_MARS' = 'peachpuff2',
+      'Berberis.thunbergii_allData_allRun_MARS' = 'orange',
+      'Berberis.thunbergii_allData_RUN1_GAM'  = 'plum2',
+      'Berberis.thunbergii_allData_RUN2_GAM'  = 'plum2',
+      'Berberis.thunbergii_allData_RUN3_GAM'  = 'plum2',
+      'Berberis.thunbergii_allData_RUN4_GAM'  = 'plum2',
+      'Berberis.thunbergii_allData_RUN5_GAM' = 'plum2',
+      'Berberis.thunbergii_allData_allRun_GAM'  = 'magenta2'
+    ),
+    breaks = Occurrence_RC_Model, 
+    labels = unname(short_lab[Occurrence_RC_Model])) + 
+  geom_line(linewidth = 1.0)
+```
+![Response Curves (total)](Visualizations/Response_Curves_total.png)
+
+As always, you can simplify these plots by only choosing specific models earlier. You do not need to change the chunk of code for labeling/coloring all the curves; RStudion will automatically update the plots.
+
+```
+#GLM-Only Response Curves
+
+Occurrence_RC_Model <- get_built_models(JB_Occurrence_Biomod_Model, full.name = NULL, PA = NULL, run = NULL, algo = 'GLM')
+
+JB_Response_Curves$plot +
+  scale_color_manual(
+    values = c(
+      'Berberis.thunbergii_allData_RUN1_GLM'  = 'pink',
+      'Berberis.thunbergii_allData_RUN2_GLM'  = 'pink',
+      'Berberis.thunbergii_allData_RUN3_GLM'  = 'pink',
+      'Berberis.thunbergii_allData_RUN4_GLM'  = 'pink',
+      'Berberis.thunbergii_allData_RUN5_GLM' = 'pink',
+      'Berberis.thunbergii_allData_allRun_GLM'  = 'red',
+      'Berberis.thunbergii_allData_RUN1_RF'   = 'skyblue',
+      'Berberis.thunbergii_allData_RUN2_RF'   = 'skyblue',
+      'Berberis.thunbergii_allData_RUN3_RF'   = 'skyblue',
+      'Berberis.thunbergii_allData_RUN4_RF'   = 'skyblue',
+      'Berberis.thunbergii_allData_RUN5_RF' = 'skyblue',
+      'Berberis.thunbergii_allData_allRun_RF'   = 'blue',
+      'Berberis.thunbergii_allData_RUN1_GBM'  = 'lightgreen',
+      'Berberis.thunbergii_allData_RUN2_GBM'  = 'lightgreen',
+      'Berberis.thunbergii_allData_RUN3_GBM'  = 'lightgreen',
+      'Berberis.thunbergii_allData_RUN4_GBM'  = 'lightgreen',
+      'Berberis.thunbergii_allData_RUN5_GBM' = 'lightgreen',
+      'Berberis.thunbergii_allData_allRun_GBM'  = 'green4',
+      'Berberis.thunbergii_allData_RUN1_MARS' = 'peachpuff2',
+      'Berberis.thunbergii_allData_RUN2_MARS' = 'peachpuff2',
+      'Berberis.thunbergii_allData_RUN3_MARS' = 'peachpuff2',
+      'Berberis.thunbergii_allData_RUN4_MARS' = 'peachpuff2',
+      'Berberis.thunbergii_allData_RUN5_MARS' = 'peachpuff2',
+      'Berberis.thunbergii_allData_allRun_MARS' = 'orange',
+      'Berberis.thunbergii_allData_RUN1_GAM'  = 'plum2',
+      'Berberis.thunbergii_allData_RUN2_GAM'  = 'plum2',
+      'Berberis.thunbergii_allData_RUN3_GAM'  = 'plum2',
+      'Berberis.thunbergii_allData_RUN4_GAM'  = 'plum2',
+      'Berberis.thunbergii_allData_RUN5_GAM' = 'plum2',
+      'Berberis.thunbergii_allData_allRun_GAM'  = 'magenta2'
+    ),
+    breaks = Occurrence_RC_Model, 
+    labels = unname(short_lab[Occurrence_RC_Model])) + 
+  geom_line(linewidth = 1.0)
+```
+![Response Curves (GLM)](Visualizations/Response_Curves_GLM.png)
+
+```
+#All Run Response Curves
+
+Occurrence_RC_Model <- get_built_models(JB_Occurrence_Biomod_Model, full.name = NULL, PA = NULL, run = 'allRun', algo = NULL)
+
+JB_Response_Curves$plot +
+  scale_color_manual(
+    values = c(
+      'Berberis.thunbergii_allData_RUN1_GLM'  = 'pink',
+      'Berberis.thunbergii_allData_RUN2_GLM'  = 'pink',
+      'Berberis.thunbergii_allData_RUN3_GLM'  = 'pink',
+      'Berberis.thunbergii_allData_RUN4_GLM'  = 'pink',
+      'Berberis.thunbergii_allData_RUN5_GLM' = 'pink',
+      'Berberis.thunbergii_allData_allRun_GLM'  = 'red',
+      'Berberis.thunbergii_allData_RUN1_RF'   = 'skyblue',
+      'Berberis.thunbergii_allData_RUN2_RF'   = 'skyblue',
+      'Berberis.thunbergii_allData_RUN3_RF'   = 'skyblue',
+      'Berberis.thunbergii_allData_RUN4_RF'   = 'skyblue',
+      'Berberis.thunbergii_allData_RUN5_RF' = 'skyblue',
+      'Berberis.thunbergii_allData_allRun_RF'   = 'blue',
+      'Berberis.thunbergii_allData_RUN1_GBM'  = 'lightgreen',
+      'Berberis.thunbergii_allData_RUN2_GBM'  = 'lightgreen',
+      'Berberis.thunbergii_allData_RUN3_GBM'  = 'lightgreen',
+      'Berberis.thunbergii_allData_RUN4_GBM'  = 'lightgreen',
+      'Berberis.thunbergii_allData_RUN5_GBM' = 'lightgreen',
+      'Berberis.thunbergii_allData_allRun_GBM'  = 'green4',
+      'Berberis.thunbergii_allData_RUN1_MARS' = 'peachpuff2',
+      'Berberis.thunbergii_allData_RUN2_MARS' = 'peachpuff2',
+      'Berberis.thunbergii_allData_RUN3_MARS' = 'peachpuff2',
+      'Berberis.thunbergii_allData_RUN4_MARS' = 'peachpuff2',
+      'Berberis.thunbergii_allData_RUN5_MARS' = 'peachpuff2',
+      'Berberis.thunbergii_allData_allRun_MARS' = 'orange',
+      'Berberis.thunbergii_allData_RUN1_GAM'  = 'plum2',
+      'Berberis.thunbergii_allData_RUN2_GAM'  = 'plum2',
+      'Berberis.thunbergii_allData_RUN3_GAM'  = 'plum2',
+      'Berberis.thunbergii_allData_RUN4_GAM'  = 'plum2',
+      'Berberis.thunbergii_allData_RUN5_GAM' = 'plum2',
+      'Berberis.thunbergii_allData_allRun_GAM'  = 'magenta2'
+    ),
+    breaks = Occurrence_RC_Model, 
+    labels = unname(short_lab[Occurrence_RC_Model])) + 
+  geom_line(linewidth = 1.0)
+```
+![Response Curves (allRun)](Visualizations/Response_Curves_allRun.png)

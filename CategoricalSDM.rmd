@@ -248,7 +248,7 @@ JB_Response_Curves1 <- bm_PlotResponseCurves(bm.out = JB_Categorical_Biomod_Mode
                       fixed.var = 'median')
 
 short_lab <- setNames(
-  sub(".*_", "", Categorical_RC_Model1),
+   sub("^(.*_).*?_", "", Categorical_RC_Model1),
   Categorical_RC_Model1)
 
 

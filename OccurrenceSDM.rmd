@@ -245,7 +245,7 @@ JB_Response_Curves <- bm_PlotResponseCurves(bm.out = JB_Occurrence_Biomod_Model,
                       fixed.var = 'median')
 
 short_lab <- setNames(
-  sub(".*_", "", Occurrence_RC_Model),
+  sub("^(.*_).*?_", "", Occurrence_RC_Model),
   Occurrence_RC_Model)
 
 JB_Response_Curves$plot +

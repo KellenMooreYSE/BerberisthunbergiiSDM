@@ -244,7 +244,7 @@ JB_Response_Curves <- bm_PlotResponseCurves(bm.out = JB_Abundance_Biomod_Model,
                       fixed.var = 'median')
 
 short_lab <- setNames(
-  sub(".*_", "", Abundance_RC_Model), 
+   sub("^(.*_).*?_", "", Abundance_RC_Model), 
   Abundance_RC_Model)
 
 JB_Response_Curves$plot +
