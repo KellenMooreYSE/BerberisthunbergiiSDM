@@ -555,18 +555,43 @@ Occurrence_Model_Metrics2 <- get_built_models(JB_Occurrence_Biomod_Model, full.n
 GLM <- bm_ModelAnalysis(bm.mod = JB_Occurrence_Biomod_Model,
                  models.chosen = Occurrence_Model_Metrics2)
 
-GLM     # All Metrics/Visualizations
-GLM[1]  # Residuals (Table)
-GLM[2]  # R-Score (Table)
-GLM[3]  # Residuals/Outliers (Plot)
-GLM[4]  # Q-Q Plot (Plot)
-GLM[5]  # Histogram/Distribution of Residuals (Plot)
-GLM[6]  # Tukey-Anscombe Plot/Fitted Values (Plot)
-GLM[7]  # R-Score (Plot)
+GLM     
+GLM[1]
+GLM[2]
+GLM[3]
+GLM[4]
+GLM[5]
+GLM[6]
+GLM[7]
 ```
 
+GLM[1] = Tabular Residuals
 | full.name | PA | Run | Algo | Pred | Residuals |
 |:----------|:----|:----|:------|:-----:|:----------:|
 | Berberis.thunbergii_allData_RUN1_GLM | allData | RUN1 | GLM | 0.608 | 0.392
 | Berberis.thunbergii_allData_RUN4_GLM | allData | RUN4 | GLM | 0.766 | 0.234
 | Berberis.thunbergii_allData_allRun_GLM| allData | allRun | GLM | 0.773 | 0.227
+| ...| ... | ... | ... | ... | ...
+
+GLM[2] = Tabular R-Score (Below is data from my continuous abundance model since Biomod2 can't calculate R-Scores for binary data)
+| full.name | metric.eval | Dataset | Value |
+|:----------|:------------|:--------|:------|
+| Berberis.thunbergii_allData_RUN1_GLM | Rsquared | calibration | 0.143 
+| Berberis.thunbergii_allData_RUN2_GLM | Rsquared | calibration | 0.156 
+| Berberis.thunbergii_allData_RUN3_GLM|  Rsquared | calibration | 0.131
+| ...| ... | ... | ... | ... | ...
+
+GLM[3] = Residuals Plot
+![Residuals Plot (GLM)](Visualizations/GLM_Residuals_Plot.png)
+
+GLM[4] = Q-Q Plot
+![Q-Q Plot (GLM)](Visualizations/GLM_QQ_Plot.png)
+
+GLM[5] = Distribution Plot
+![Distribution Plot (GLM)](Visualizations/GLM_Histogram_Plot.png)
+
+GLM[6] = Tukey-Anscombe Plot
+![TA Plot (GLM)](Visualizations/GLM_TA_Plot.png)
+
+GLM[7] = R-Score Plot (also using the continuous abundance model)
+![R-Score Plot (GLM)](Visualizations/GLM_RScore_Plot.png)
