@@ -134,13 +134,7 @@ detach("package:sf", unload = TRUE)
 detach("package:terra", unload = TRUE)
 
 #####
-git pull origin main
-git push origin main
-git add .
-
-
-
-git add ""
 git rm ""
+git add ""
 git commit -m "Resolve merge conflicts"
 git push origin main
